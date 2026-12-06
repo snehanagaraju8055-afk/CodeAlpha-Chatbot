@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot Assistant</title>
+</head>
+<body>
+    <h2>Chatbot Assistant</h2>
+
+    <div id="chatbox">
+        <p><b>Bot:</b> Hello! How can I help you?</p>
+    </div>
+
+    <input id="message" placeholder="Type your message">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            let input = document.getElementById("message");
+            let message = input.value.trim();
+
+            if (!message) return;
+
+            let chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+            let response = await fetch("/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: message})
+            });
+
+            let data = await response.json();
+            chatbox.innerHTML += "<p><b>Bot:</b> " + data.reply + "</p>";
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
